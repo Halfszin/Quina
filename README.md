@@ -6,8 +6,8 @@ Arraste um arquivo até a borda da tela e ele vai para o outro computador (ou ce
 
 ## Como testar o Marco 0
 
-1. Na aba **Actions** do repositório, abra a execução mais recente de **Compilar** e baixe o artefato **Quina-marco0** (precisa estar logado no GitHub).
-2. Extraia o `Quina.exe` em qualquer pasta sua, por exemplo `Downloads`. Não precisa instalar nem ser administrador.
+1. Baixe o `Quina.exe` na página de [Releases](https://github.com/Halfszin/Quina/releases) (não precisa de login).
+2. Deixe o `Quina.exe` em qualquer pasta sua, por exemplo `Downloads`. Não precisa instalar nem ser administrador.
 3. Rode o `Quina.exe`. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois **Executar assim mesmo** (o app ainda não é assinado).
 4. O Quina aparece como um ícone na bandeja, perto do relógio.
 

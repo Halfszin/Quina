@@ -3,8 +3,12 @@ name: Compilar
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   windows:
@@ -22,3 +26,8 @@ jobs:
         with:
           name: Quina-marco0
           path: publish/Quina.exe
+      # Tag v* = Release público: o .exe baixa sem login no GitHub.
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: gh release create ${{ github.ref_name }} publish/Quina.exe --prerelease --title "Quina ${{ github.ref_name }}" --notes "Protótipo de teste. Veja o README para a lista de testes."
+        env:
+          GH_TOKEN: ${{ github.token }}

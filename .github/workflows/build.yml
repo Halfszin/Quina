@@ -2,9 +2,7 @@ name: Compilar
 
 on:
   push:
-    branches: [main]
-  release:
-    types: [published]
+    branches: [main, marco-0]
   pull_request:
   workflow_dispatch:
 
@@ -20,15 +18,23 @@ jobs:
         with:
           dotnet-version: 10.0.x
       # Self-contained: roda sem instalar .NET e sem admin.
-      - run: >
-          dotnet publish src/Quina.App/Quina.App.csproj -c Release -r win-x64 --self-contained true
-          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+      - run: dotnet publish src/Quina.App/Quina.App.csproj -c Release -r win-x64 --self-contained true -o publish
+      - run: choco install innosetup -y --no-progress
+      - run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\Quina.iss'
       - uses: actions/upload-artifact@v4
         with:
-          name: Quina-marco0
-          path: publish/Quina.exe
-      # Release publicado = .exe anexado; baixa sem login no GitHub.
-      - if: github.event_name == 'release'
-        run: gh release upload ${{ github.event.release.tag_name }} publish/Quina.exe --clobber
-        env:
-          GH_TOKEN: ${{ github.token }}
+          name: Quina-Instalador
+          path: out/*.exe
+      # Branch "instaladores" guarda só o último instalador, com link direto sem login:
+      # https://github.com/Halfszin/Quina/raw/instaladores/Quina-Instalador-<versão>.exe
+      - if: github.event_name == 'push'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan instaladores
+          git rm -rfq .
+          cp out/*.exe .
+          git add *.exe
+          git commit -qm "Instalador de ${GITHUB_SHA::7}"
+          git push -f origin instaladores
